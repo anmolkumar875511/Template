@@ -1,0 +1,13 @@
+{
+  "name": "template",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "format": "prettier --write ."
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
