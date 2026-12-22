@@ -17,7 +17,10 @@ function id() {
 }
 
 export const roleType = pgEnum('role_type', ['user', 'admin']);
-export const tokenType = pgEnum('token_type', ['verify_email', 'reset_password']);
+export const tokenType = pgEnum('token_type', [
+    'verify_email',
+    'reset_password',
+]);
 
 const users = pgTable('users', {
     id: id(),
@@ -53,18 +56,20 @@ const sessions = pgTable(
     ]
 );
 
-const oneTimeTokens = pgTable('one_time_tokens', {
-    id: id(),
-    userId: uuid('user_id')
-        .notNull()
-        .references(() => users.id, { onDelete: 'cascade' }),
-    type: tokenType().notNull(),
-    tokenHash: text('token_hash').notNull().unique(),
-    createdAt: tz('created_at').notNull().defaultNow(),
-    expiresAt: tz('expires_at').notNull()
-}, (t) => [
-    index('one_time_tokens_users_type_idx').on(t.userId, t.type)
-]);
+const oneTimeTokens = pgTable(
+    'one_time_tokens',
+    {
+        id: id(),
+        userId: uuid('user_id')
+            .notNull()
+            .references(() => users.id, { onDelete: 'cascade' }),
+        type: tokenType().notNull(),
+        tokenHash: text('token_hash').notNull().unique(),
+        createdAt: tz('created_at').notNull().defaultNow(),
+        expiresAt: tz('expires_at').notNull(),
+    },
+    (t) => [index('one_time_tokens_users_type_idx').on(t.userId, t.type)]
+);
 
 export { users, sessions, oneTimeTokens };
 export type User = typeof users.$inferSelect;
