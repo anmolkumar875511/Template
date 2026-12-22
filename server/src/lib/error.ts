@@ -1,4 +1,4 @@
-export class AppResponse extends Error {
+export class AppError extends Error {
     constructor(
         readonly status: number,
         message: string,
