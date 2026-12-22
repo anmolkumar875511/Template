@@ -7,7 +7,7 @@ if (!connectionString) {
     throw new Error('DATABASE_URL is not set');
 }
 
-const pool = new Pool({connectionString});
+const pool = new Pool({ connectionString });
 
 pool.on('error', (err) => {
     console.log('Postgres pool error:', err);
