@@ -7,6 +7,8 @@ const schema = z.object({
         .default('development'),
     PORT: z.coerce.number().int().positive().default(5000),
     DATABASE_URL: z.url(),
+    JWT_ACCESS_TOKEN: z.string().min(32),
+    ACCESS_TOKEN_TTL_MINUTES: z.coerce.number().int().positive().default(15),
 });
 
 const parsed = schema.safeParse(process.env);
